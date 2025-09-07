@@ -63,6 +63,7 @@ import org.thoughtcrime.securesms.service.ExpiringMessageManager;
 import org.thoughtcrime.securesms.service.ExpiringStoriesManager;
 import org.thoughtcrime.securesms.service.PendingRetryReceiptManager;
 import org.thoughtcrime.securesms.service.ScheduledMessageManager;
+import org.thoughtcrime.securesms.service.StoryReminderManager;
 import org.thoughtcrime.securesms.service.TrimThreadsByDateManager;
 import org.thoughtcrime.securesms.service.webrtc.SignalCallManager;
 import org.thoughtcrime.securesms.stories.Stories;
@@ -246,6 +247,11 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   @Override
   public @NonNull ExpiringStoriesManager provideExpiringStoriesManager() {
     return new ExpiringStoriesManager(context);
+  }
+
+  @Override
+  public @NonNull StoryReminderManager provideStoryReminderManager() {
+    return new StoryReminderManager(context);
   }
 
   @Override

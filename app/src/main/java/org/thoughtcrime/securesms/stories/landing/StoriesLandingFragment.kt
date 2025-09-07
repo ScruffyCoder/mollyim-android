@@ -83,6 +83,7 @@ class StoriesLandingFragment : DSLSettingsFragment(layoutId = R.layout.stories_l
     viewModel.markStoriesRead()
 
     AppDependencies.expireStoriesManager.scheduleIfNecessary()
+    AppDependencies.storyReminderManager.scheduleIfNecessary()
   }
 
   private fun initializeSearchAction() {

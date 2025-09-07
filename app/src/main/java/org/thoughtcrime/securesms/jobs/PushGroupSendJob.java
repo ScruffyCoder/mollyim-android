@@ -499,6 +499,7 @@ public final class PushGroupSendJob extends PushSendJob {
 
       if (message.getStoryType().isStory()) {
         AppDependencies.getExpireStoriesManager().scheduleIfNecessary();
+        AppDependencies.getStoryReminderManager().scheduleIfNecessary();
       }
     } else if (!existingIdentityMismatches.isEmpty()) {
       Log.w(TAG, "Failing because there were " + existingIdentityMismatches.size() + " identity mismatches.");

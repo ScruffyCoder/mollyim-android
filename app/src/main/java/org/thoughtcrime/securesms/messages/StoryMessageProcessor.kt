@@ -92,6 +92,7 @@ object StoryMessageProcessor {
     if (insertResult != null) {
       Stories.enqueueNextStoriesForDownload(threadRecipient.id, false, RemoteConfig.storiesAutoDownloadMaximum)
       AppDependencies.expireStoriesManager.scheduleIfNecessary()
+      AppDependencies.storyReminderManager.scheduleIfNecessary()
     }
   }
 

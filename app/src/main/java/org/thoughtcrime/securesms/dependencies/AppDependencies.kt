@@ -33,6 +33,7 @@ import org.thoughtcrime.securesms.service.ExpiringMessageManager
 import org.thoughtcrime.securesms.service.ExpiringStoriesManager
 import org.thoughtcrime.securesms.service.PendingRetryReceiptManager
 import org.thoughtcrime.securesms.service.ScheduledMessageManager
+import org.thoughtcrime.securesms.service.StoryReminderManager
 import org.thoughtcrime.securesms.service.TrimThreadsByDateManager
 import org.thoughtcrime.securesms.service.webrtc.SignalCallManager
 import org.thoughtcrime.securesms.util.EarlyMessageCache
@@ -203,6 +204,11 @@ object AppDependencies {
   @JvmStatic
   val expireStoriesManager: ExpiringStoriesManager by lazy {
     provider.provideExpiringStoriesManager()
+  }
+
+  @JvmStatic
+  val storyReminderManager: StoryReminderManager by lazy {
+    provider.provideStoryReminderManager()
   }
 
   @JvmStatic
@@ -411,6 +417,7 @@ object AppDependencies {
     fun provideTrimThreadsByDateManager(): TrimThreadsByDateManager
     fun provideViewOnceMessageManager(): ViewOnceMessageManager
     fun provideExpiringStoriesManager(): ExpiringStoriesManager
+    fun provideStoryReminderManager(): StoryReminderManager
     fun provideExpiringMessageManager(): ExpiringMessageManager
     fun provideDeletedCallEventManager(): DeletedCallEventManager
     fun provideTypingStatusRepository(): TypingStatusRepository

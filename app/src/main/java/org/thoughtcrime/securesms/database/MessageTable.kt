@@ -1400,6 +1400,13 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return markedMessageInfos
   }
 
+  fun existsUnreadIncomingStories(): Boolean {
+    return readableDatabase
+      .exists(TABLE_NAME)
+      .where("$IS_STORY_CLAUSE AND NOT ($outgoingTypeClause) AND $READ = 0")
+      .run()
+  }
+
   fun markAllCallEventsRead(): List<MarkedMessageInfo> {
     val where = "$IS_CALL_TYPE_CLAUSE AND $READ = 0"
     val markedMessageInfos = setMessagesRead(where, null)

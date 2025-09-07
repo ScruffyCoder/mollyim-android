@@ -8720,5 +8720,9 @@
         <item quantity="other">You haven’t completed a backup for %1$d days. Create a backup now.</item>
     </plurals>
 
+    <!-- Story reminder notification text -->
+    <string name="NotificationChannel_story_reminder">Unread story reminders</string>
+    <string name="StoryReminder_unread_stories">You have unread stories.</string>
+
     <!-- EOF -->
 </resources>
